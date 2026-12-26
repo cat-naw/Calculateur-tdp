@@ -25,7 +25,7 @@ h1 {
 }
 
 .conteneur {
-    max-width: 1100px;
+    max-width: 1200px;
     margin: auto;
 }
 
@@ -36,9 +36,7 @@ h1 {
     align-items: start;
 }
 
-.tableau-zone {
-    min-width: 0;
-}
+.tableau-zone { min-width: 0; }
 
 .entete-tableau {
     display: flex;
@@ -82,31 +80,32 @@ h1 {
 .tableau td {
     padding: 8px 7px;
     border-bottom: 1px solid #c6a77b;
+    white-space: nowrap;
 }
 
 .tableau th {
     background: #d9b987;
     color: #5a321c;
-    font-size: 14px;
+    font-size: 13px;
 }
 
-.tableau td {
-    font-size: 14px;
-}
+.tableau td { font-size: 14px; }
 
-.tableau tr:nth-child(even) td {
-    background: #ead2a7;
-}
-
-.tableau tr:nth-child(odd) td {
-    background: #f4e2c1;
-}
+.tableau tr:nth-child(even) td { background: #ead2a7; }
+.tableau tr:nth-child(odd) td { background: #f4e2c1; }
 
 .tableau th:first-child,
 .tableau td:first-child {
     text-align: left;
     min-width: 145px;
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: #d9b987;
 }
+
+.tableau td:first-child { background: #f4e2c1; }
+.tableau tr:nth-child(even) td:first-child { background: #ead2a7; }
 
 .quantite {
     width: 90px;
@@ -181,12 +180,10 @@ h1 {
     color: white;
 }
 
-.bouton:hover {
-    background: #417544;
-}
+.bouton:hover { background: #417544; }
 
 .zone-resultat {
-    margin-top: 25px;
+    margin-top: 20px;
     padding: 15px;
     background: #f3dfb9;
     border: 1px solid #9b7046;
@@ -213,9 +210,7 @@ h1 {
     color: #5a321c;
 }
 
-.info {
-    position: relative;
-}
+.info { position: relative; }
 
 .info summary {
     list-style: none;
@@ -231,16 +226,14 @@ h1 {
     color: #5a321c;
 }
 
-.info summary::-webkit-details-marker {
-    display: none;
-}
+.info summary::-webkit-details-marker { display: none; }
 
 .info-contenu {
     position: absolute;
     top: 28px;
     left: 0;
     z-index: 20;
-    width: min(320px, 80vw);
+    width: min(340px, 80vw);
     max-height: 300px;
     overflow-y: auto;
     padding: 12px;
@@ -258,9 +251,7 @@ h1 {
     border-bottom: 1px solid #c6a77b;
 }
 
-.detail-paire:last-child {
-    border-bottom: none;
-}
+.detail-paire:last-child { border-bottom: none; }
 
 .fond-modal {
     display: none;
@@ -274,9 +265,7 @@ h1 {
     justify-content: center;
 }
 
-.fond-modal.ouvert {
-    display: flex;
-}
+.fond-modal.ouvert { display: flex; }
 
 .modal {
     width: 100%;
@@ -356,9 +345,7 @@ h1 {
     color: #3b2818;
 }
 
-.champ-pertes {
-    max-width: 180px;
-}
+.champ-pertes { max-width: 180px; }
 
 .bouton-supprimer {
     position: absolute;
@@ -398,45 +385,23 @@ h1 {
     margin-top: 15px;
 }
 
-.boutons-modal button {
-    flex: 1;
-}
+.boutons-modal button { flex: 1; }
 
 .bouton-annuler {
     background: #a17b52;
     border-color: #805c37;
 }
 
-.bouton-annuler:hover {
-    background: #89663f;
-}
+.bouton-annuler:hover { background: #89663f; }
 
 @media (max-width: 700px) {
     body { padding: 12px; }
-
-    .zone-principale {
-        gap: 12px;
-    }
-
-    .quantite {
-        width: 65px;
-    }
-
-    .temps {
-        gap: 4px;
-    }
-
-    .temps input {
-        width: 55px;
-    }
-
-    .label-temps {
-        font-size: 12px;
-    }
-
-    .modal {
-        padding: 13px;
-    }
+    .zone-principale { gap: 12px; }
+    .quantite { width: 65px; }
+    .temps { gap: 4px; }
+    .temps input { width: 55px; }
+    .label-temps { font-size: 12px; }
+    .modal { padding: 13px; }
 }
 
 @media (max-width: 430px) {
@@ -445,14 +410,10 @@ h1 {
         gap: 8px;
     }
 
-    .droite {
-        padding-top: 42px;
-    }
+    .droite { padding-top: 42px; }
 
     .tableau th:first-child,
-    .tableau td:first-child {
-        min-width: 110px;
-    }
+    .tableau td:first-child { min-width: 110px; }
 
     .tableau th,
     .tableau td {
@@ -465,9 +426,7 @@ h1 {
         font-size: 13px;
     }
 
-    .temps {
-        gap: 2px;
-    }
+    .temps { gap: 2px; }
 
     .temps input {
         width: 43px;
@@ -480,13 +439,9 @@ h1 {
         margin-top: 25px;
     }
 
-    .titre-section {
-        font-size: 16px;
-    }
-
-    .label-temps {
-        font-size: 11px;
-    }
+    .titre-section { font-size: 16px; }
+    .label-temps { font-size: 11px; }
+    #resultat { font-size: 16px; }
 }
 </style>
 </head>
@@ -506,7 +461,6 @@ h1 {
                         onclick="ouvrirImport()"
                         title="Importer les armées"
                         aria-label="Importer les armées">
-
                     <svg viewBox="0 0 24 24"
                          fill="none"
                          stroke="currentColor"
@@ -521,10 +475,10 @@ h1 {
 
             <div class="tableau-wrapper">
                 <table class="tableau">
-                    <thead>
+                    <thead id="enteteColonnes">
                         <tr>
                             <th>Unité</th>
-                            <th>Différence</th>
+                            <th>Attaque 1-2</th>
                         </tr>
                     </thead>
                     <tbody id="tableauUnites"></tbody>
@@ -541,24 +495,21 @@ h1 {
 
                 <div class="champ-temps">
                     <div class="label-temps">Heure</div>
-                    <input id="heures" type="number"
-                           min="0" step="1" value="0">
+                    <input id="heures" type="number" min="0" step="1" value="0">
                 </div>
 
                 <span class="separateur">:</span>
 
                 <div class="champ-temps">
                     <div class="label-temps">Minute</div>
-                    <input id="minutes" type="number"
-                           min="0" max="59" step="1" value="0">
+                    <input id="minutes" type="number" min="0" max="59" step="1" value="0">
                 </div>
 
                 <span class="separateur">:</span>
 
                 <div class="champ-temps">
                     <div class="label-temps">Seconde</div>
-                    <input id="secondes" type="number"
-                           min="0" max="59" step="1" value="0">
+                    <input id="secondes" type="number" min="0" max="59" step="1" value="0">
                 </div>
 
             </div>
@@ -567,22 +518,22 @@ h1 {
                 Calculer
             </button>
 
+            <div class="zone-resultat">
+
+                <div class="entete-resultat">
+                    <h2>Résultat</h2>
+
+                    <details class="info" id="detailsInfo">
+                        <summary>i</summary>
+                        <div class="info-contenu" id="detailsComparaisons"></div>
+                    </details>
+                </div>
+
+                <div id="resultat"></div>
+
+            </div>
+
         </div>
-
-    </div>
-
-    <div class="zone-resultat">
-
-        <div class="entete-resultat">
-            <h2>Résultat</h2>
-
-            <details class="info" id="detailsInfo">
-                <summary>i</summary>
-                <div class="info-contenu" id="detailsComparaisons"></div>
-            </details>
-        </div>
-
-        <div id="resultat"></div>
 
     </div>
 
@@ -595,24 +546,18 @@ h1 {
 
         <div class="modal-entete">
             <h2>Importer les attaques</h2>
-            <button class="fermer"
-                    onclick="fermerImport()"
-                    aria-label="Fermer">&times;</button>
+            <button class="fermer" onclick="fermerImport()" aria-label="Fermer">&times;</button>
         </div>
 
         <div id="listeAttaques"></div>
 
-        <button class="bouton-ajouter"
-                onclick="ajouterAttaque()">+</button>
+        <button class="bouton-ajouter" onclick="ajouterAttaque()">+</button>
 
         <div id="messageImport" class="message-import"></div>
 
         <div class="boutons-modal">
-            <button class="bouton bouton-annuler"
-                    onclick="fermerImport()">Annuler</button>
-
-            <button class="bouton"
-                    onclick="validerImport()">Valider</button>
+            <button class="bouton bouton-annuler" onclick="fermerImport()">Annuler</button>
+            <button class="bouton" onclick="validerImport()">Valider</button>
         </div>
 
     </div>
@@ -670,31 +615,82 @@ const donnees = unites.map(unite => {
 });
 
 
-/* TABLEAU */
+/* TABLEAU DYNAMIQUE */
 
 const tableauUnites = document.getElementById("tableauUnites");
+const enteteColonnes = document.getElementById("enteteColonnes");
 
-donnees.forEach((unite, index) => {
-    const ligne = document.createElement("tr");
+function obtenirPaires() {
+    const paires = [];
 
-    const nom = document.createElement("td");
-    nom.textContent = unite.nom;
+    for (let i = 0; i < attaques.length; i++) {
+        for (let j = i + 1; j < attaques.length; j++) {
+            paires.push({
+                i,
+                j,
+                nom: `Attaque ${i + 1}-${j + 1}`
+            });
+        }
+    }
 
-    const cellule = document.createElement("td");
+    return paires;
+}
 
-    const input = document.createElement("input");
-    input.className = "quantite";
-    input.type = "number";
-    input.step = "1";
-    input.value = "0";
-    input.id = "unite-" + index;
+function construireTableau() {
+    const paires = obtenirPaires();
 
-    cellule.appendChild(input);
-    ligne.appendChild(nom);
-    ligne.appendChild(cellule);
+    enteteColonnes.innerHTML = "";
 
-    tableauUnites.appendChild(ligne);
-});
+    const ligneEntete = document.createElement("tr");
+
+    const premiereCellule = document.createElement("th");
+    premiereCellule.textContent = "Unité";
+    ligneEntete.appendChild(premiereCellule);
+
+    if (paires.length === 0) {
+        const th = document.createElement("th");
+        th.textContent = "Différence";
+        ligneEntete.appendChild(th);
+    } else {
+        paires.forEach(paire => {
+            const th = document.createElement("th");
+            th.textContent = paire.nom;
+            ligneEntete.appendChild(th);
+        });
+    }
+
+    enteteColonnes.appendChild(ligneEntete);
+
+    tableauUnites.innerHTML = "";
+
+    donnees.forEach((unite, index) => {
+        const ligne = document.createElement("tr");
+
+        const nom = document.createElement("td");
+        nom.textContent = unite.nom;
+        ligne.appendChild(nom);
+
+        const nombreColonnes = Math.max(1, paires.length);
+
+        for (let c = 0; c < nombreColonnes; c++) {
+            const cellule = document.createElement("td");
+
+            const input = document.createElement("input");
+            input.className = "quantite";
+            input.type = "number";
+            input.step = "1";
+            input.value = "0";
+            input.id = `unite-${index}-${c}`;
+
+            cellule.appendChild(input);
+            ligne.appendChild(cellule);
+        }
+
+        tableauUnites.appendChild(ligne);
+    });
+}
+
+construireTableau();
 
 
 /* NORMALISATION */
@@ -779,7 +775,6 @@ function appliquerPertes(quantites, pertes) {
 
     for (let i = 0; i < resultat.length && restant > 0; i++) {
         const retire = Math.min(resultat[i], restant);
-
         resultat[i] -= retire;
         restant -= retire;
     }
@@ -926,15 +921,12 @@ function ouvrirImport() {
 
     afficherAttaques();
 
-    document.getElementById("fondModal")
-        .classList.add("ouvert");
-
+    document.getElementById("fondModal").classList.add("ouvert");
     document.getElementById("messageImport").textContent = "";
 }
 
 function fermerImport() {
-    document.getElementById("fondModal")
-        .classList.remove("ouvert");
+    document.getElementById("fondModal").classList.remove("ouvert");
 }
 
 document.getElementById("fondModal")
@@ -951,7 +943,6 @@ document.addEventListener("keydown", function(e) {
 
 function validerImport() {
     const message = document.getElementById("messageImport");
-
     const nouvellesDonnees = [];
     const erreurs = [];
 
@@ -1020,6 +1011,11 @@ function validerImport() {
         return;
     }
 
+    if (nouvellesDonnees.length < 2) {
+        message.textContent = "Il faut au moins deux attaques.";
+        return;
+    }
+
     for (let i = 1; i < nouvellesDonnees.length; i++) {
         if (
             nouvellesDonnees[i].dateSecondes <=
@@ -1033,7 +1029,8 @@ function validerImport() {
 
     attaques = nouvellesDonnees;
 
-    remplirTableauDifference();
+    construireTableau();
+    remplirToutesLesDifferences();
     remplirEcartTemps();
 
     fermerImport();
@@ -1041,14 +1038,14 @@ function validerImport() {
 }
 
 
-/* ARMÉE DE DÉPART CORRIGÉE POUR UNE COMPARAISON */
+/* ARMÉE DE DÉPART CORRIGÉE POUR UNE PAIRE */
 
-function obtenirArmeeDepartCorrigee(listeAttaques, indexArrivee) {
-    const armeeDepart = [...listeAttaques[0].quantites];
+function obtenirArmeeDepartCorrigee(listeAttaques, indexDepart, indexArrivee) {
+    const armeeDepart = [...listeAttaques[indexDepart].quantites];
 
     let pertesCumulees = 0;
 
-    for (let i = 0; i < indexArrivee; i++) {
+    for (let i = indexDepart; i < indexArrivee; i++) {
         pertesCumulees += listeAttaques[i].pertes;
     }
 
@@ -1056,47 +1053,53 @@ function obtenirArmeeDepartCorrigee(listeAttaques, indexArrivee) {
 }
 
 
-/* DIFFÉRENCES */
+/* DIFFÉRENCE D'UNE PAIRE */
 
-function obtenirObservations(listeAttaques, indexUnite) {
-    const observations = [0];
-    const premiere = listeAttaques[0];
-
-    for (let j = 1; j < listeAttaques.length; j++) {
-        const correction = obtenirArmeeDepartCorrigee(
-            listeAttaques,
-            j
-        );
-
-        if (correction.pertesRestantes > 0) {
-            return null;
-        }
-
-        const difference =
-            listeAttaques[j].quantites[indexUnite] -
-            correction.quantites[indexUnite];
-
-        observations.push(difference);
-    }
-
-    return observations;
-}
-
-function remplirTableauDifference() {
-    if (attaques.length < 2) return;
-
-    const correction = appliquerPertes(
-        attaques[0].quantites,
-        attaques[0].pertes
+function obtenirDifferencesPaire(listeAttaques, indexDepart, indexArrivee) {
+    const correction = obtenirArmeeDepartCorrigee(
+        listeAttaques,
+        indexDepart,
+        indexArrivee
     );
 
-    donnees.forEach((unite, index) => {
-        const difference =
-            attaques[1].quantites[index] -
-            correction.quantites[index];
+    if (correction.pertesRestantes > 0) {
+        return null;
+    }
 
-        document.getElementById("unite-" + index).value =
-            difference;
+    const differences = [];
+
+    for (let u = 0; u < donnees.length; u++) {
+        differences.push(
+            listeAttaques[indexArrivee].quantites[u] -
+            correction.quantites[u]
+        );
+    }
+
+    return differences;
+}
+
+
+/* REMPLISSAGE DES COLONNES */
+
+function remplirToutesLesDifferences() {
+    const paires = obtenirPaires();
+
+    paires.forEach((paire, colonne) => {
+        const differences = obtenirDifferencesPaire(
+            attaques,
+            paire.i,
+            paire.j
+        );
+
+        donnees.forEach((unite, index) => {
+            const input = document.getElementById(
+                `unite-${index}-${colonne}`
+            );
+
+            if (input) {
+                input.value = differences ? differences[index] : "";
+            }
+        });
     });
 }
 
@@ -1188,6 +1191,31 @@ function evaluerPhase(tempsProduction, instants, observations) {
 }
 
 
+/* OBSERVATIONS D'UNE SÉQUENCE */
+
+function obtenirObservations(listeAttaques, indexUnite) {
+    const observations = [0];
+
+    for (let j = 1; j < listeAttaques.length; j++) {
+        const correction = obtenirArmeeDepartCorrigee(
+            listeAttaques,
+            0,
+            j
+        );
+
+        if (correction.pertesRestantes > 0) return null;
+
+        const difference =
+            listeAttaques[j].quantites[indexUnite] -
+            correction.quantites[indexUnite];
+
+        observations.push(difference);
+    }
+
+    return observations;
+}
+
+
 /* ERREUR TDP */
 
 function calculerErreurTDP(tdp, listeAttaques, indexUnite) {
@@ -1203,6 +1231,9 @@ function calculerErreurTDP(tdp, listeAttaques, indexUnite) {
     if (!observations || observations.some(x => x < 0)) {
         return Infinity;
     }
+
+    // Une unité sans production observée ne pèse pas dans le score.
+    if (!observations.some(x => x > 0)) return 0;
 
     const instants = listeAttaques.map(a => a.dateSecondes);
 
@@ -1225,8 +1256,28 @@ function analyserTDP(listeAttaques) {
     for (let tdp = 0; tdp <= MAX_TDP; tdp++) {
         let total = 0;
         let valide = true;
+        let unitesActives = 0;
 
         for (let index = 0; index < donnees.length; index++) {
+            const observations = obtenirObservations(
+                listeAttaques,
+                index
+            );
+
+            if (!observations) {
+                valide = false;
+                break;
+            }
+
+            if (observations.some(x => x < 0)) {
+                valide = false;
+                break;
+            }
+
+            if (!observations.some(x => x > 0)) continue;
+
+            unitesActives++;
+
             const erreur = calculerErreurTDP(
                 tdp,
                 listeAttaques,
@@ -1240,6 +1291,8 @@ function analyserTDP(listeAttaques) {
 
             total += erreur;
         }
+
+        if (unitesActives === 0) valide = false;
 
         erreurs[tdp] = valide ? total : Infinity;
 
@@ -1266,7 +1319,7 @@ function analyserTDP(listeAttaques) {
 }
 
 
-/* COMPARAISONS POUR LE DÉTAIL */
+/* AFFICHAGE DES RÉSULTATS */
 
 function compresserListe(valeurs) {
     if (valeurs.length === 0) return "Aucun";
@@ -1316,30 +1369,25 @@ function afficherResultatTDP(resultat) {
     );
 }
 
-function obtenirPaires() {
-    const paires = [];
 
-    for (let i = 0; i < attaques.length; i++) {
-        for (let j = i + 1; j < attaques.length; j++) {
-            paires.push({
-                i,
-                j,
-                nom: `Attaque ${i + 1}-${j + 1}`
-            });
-        }
-    }
-
-    return paires;
-}
+/* CALCUL DES COMPARAISONS */
 
 function calculerTousLesTDP() {
     const resultat = document.getElementById("resultat");
     const details = document.getElementById("detailsComparaisons");
 
+    if (attaques.length < 2) {
+        resultat.textContent = "Importe au moins deux attaques.";
+        details.innerHTML = "";
+        return;
+    }
+
+    // Résultat global : toutes les attaques sont utilisées ensemble.
     const resultatGlobal = analyserTDP(attaques);
 
     resultat.innerHTML = afficherResultatTDP(resultatGlobal);
 
+    // Détail : toutes les paires possibles.
     details.innerHTML = "";
 
     const paires = obtenirPaires();
@@ -1371,6 +1419,7 @@ function calculer() {
 
     const duree = heures * 3600 + minutes * 60 + secondes;
     const resultat = document.getElementById("resultat");
+    const details = document.getElementById("detailsComparaisons");
 
     if (duree <= 0) {
         resultat.textContent = "Indique un écart de temps valide.";
@@ -1380,10 +1429,16 @@ function calculer() {
     const observations = [];
 
     donnees.forEach((unite, index) => {
-        const quantite =
-            Number(document.getElementById("unite-" + index).value) || 0;
+        const input = document.getElementById(`unite-${index}-0`);
+        const quantite = input ? Number(input.value) : 0;
 
-        if (quantite > 0) {
+        if (quantite < 0) {
+            observations.push({
+                unite,
+                quantite,
+                invalide: true
+            });
+        } else if (quantite > 0) {
             observations.push({
                 unite,
                 quantite
@@ -1391,11 +1446,18 @@ function calculer() {
         }
     });
 
+    if (observations.some(o => o.invalide)) {
+        resultat.textContent =
+            "Une différence est négative. Vérifie les armées et les pertes.";
+        return;
+    }
+
     if (observations.length === 0) {
         resultat.textContent = "Indique au moins une différence positive.";
         return;
     }
 
+    const instants = [0, duree];
     let meilleurTdp = 0;
     let meilleureErreur = Infinity;
     const erreurs = [];
@@ -1411,10 +1473,11 @@ function calculer() {
                 return;
             }
 
-            const theorique = duree / temps;
-            const ecart = theorique - observation.quantite;
-
-            erreur += ecart * ecart;
+            erreur += evaluerPhase(
+                temps,
+                instants,
+                [0, observation.quantite]
+            );
         });
 
         erreurs[tdp] = erreur;
@@ -1428,34 +1491,21 @@ function calculer() {
     const compatibles = [];
 
     for (let tdp = 0; tdp <= MAX_TDP; tdp++) {
-        const compatible = observations.every(observation => {
-            const temps = observation.unite.temps[tdp];
-
-            if (!temps || temps <= 0) return false;
-
-            const theorique = duree / temps;
-
-            return Math.abs(theorique - observation.quantite) <= 0.5;
-        });
-
-        if (compatible) compatibles.push(tdp);
+        if (erreurs[tdp] <= 1e-8) {
+            compatibles.push(tdp);
+        }
     }
 
-    if (compatibles.length > 0) {
-        const bas = Math.min(...compatibles);
-        const haut = Math.max(...compatibles);
+    const resultatManuel = {
+        meilleurTdp,
+        meilleureErreur,
+        compatibles
+    };
 
-        resultat.innerHTML =
-            bas === haut
-                ? `TDP : ${bas}`
-                : `TDP : ${bas}-${haut}<br>Valeur probable : ${meilleurTdp}`;
+    resultat.innerHTML = afficherResultatTDP(resultatManuel);
+    details.innerHTML = "";
 
-    } else {
-        resultat.innerHTML =
-            `Aucun TDP parfaitement compatible.<br>Valeur probable : ${meilleurTdp}`;
-    }
-
-    document.getElementById("detailsComparaisons").innerHTML = "";
+    document.getElementById("detailsInfo").open = false;
 }
 
 
@@ -1463,6 +1513,7 @@ function calculer() {
 
 creerAttaque();
 creerAttaque();
+construireTableau();
 
 </script>
 
