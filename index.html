@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,200 +7,372 @@
 <title>Calculateur de TDP</title>
 
 <style>
-    * {
-        box-sizing: border-box;
-    }
+* {
+    box-sizing: border-box;
+}
 
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: #e8d2a8;
+    color: #3b2818;
+}
+
+h1 {
+    text-align: center;
+    font-size: 27px;
+    margin: 0 0 25px;
+    color: #5a321c;
+    font-weight: bold;
+}
+
+.conteneur {
+    display: flex;
+    gap: 25px;
+    max-width: 850px;
+    margin: auto;
+    align-items: flex-start;
+}
+
+/* TABLEAU */
+
+.tableau-zone {
+    flex: 1;
+    min-width: 0;
+}
+
+.entete-tableau {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 8px;
+}
+
+.bouton-import {
+    width: 39px;
+    height: 36px;
+    border: 1px solid #9b7046;
+    border-radius: 5px;
+    background: #f3dfb9;
+    color: #5a321c;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bouton-import:hover {
+    background: #e5c998;
+}
+
+.bouton-import svg {
+    width: 23px;
+    height: 23px;
+}
+
+.tableau {
+    flex: 1;
+    border: 2px solid #9b7046;
+    background: #f3dfb9;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.ligne {
+    display: grid;
+    grid-template-columns: 1fr 100px;
+    border-bottom: 1px solid #c6a77b;
+    min-height: 42px;
+    align-items: center;
+}
+
+.ligne:last-child {
+    border-bottom: none;
+}
+
+.ligne:nth-child(odd) {
+    background: #ead2a7;
+}
+
+.ligne:nth-child(even) {
+    background: #f4e2c1;
+}
+
+.nom-unite {
+    padding: 7px 10px;
+    font-size: 15px;
+}
+
+.quantite {
+    width: 90px;
+    height: 32px;
+    margin: auto;
+    text-align: center;
+    font-size: 16px;
+    border: 1px solid #b99a6c;
+    border-radius: 4px;
+    background: #fffaf0;
+    color: #3b2818;
+}
+
+/* PARTIE DROITE */
+
+.droite {
+    width: 245px;
+}
+
+.titre-section {
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #5a321c;
+}
+
+.temps {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 20px;
+}
+
+.champ-temps {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.label-temps {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #5a321c;
+}
+
+.temps input {
+    width: 62px;
+    height: 40px;
+    text-align: center;
+    font-size: 17px;
+    border: 1px solid #b99a6c;
+    border-radius: 4px;
+    background: #fffaf0;
+    color: #3b2818;
+}
+
+.separateur {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 27px;
+    color: #5a321c;
+}
+
+.bouton {
+    width: 100%;
+    height: 45px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    border: 1px solid #315d32;
+    border-radius: 4px;
+    background: #4f8a52;
+    color: white;
+}
+
+.bouton:hover {
+    background: #417544;
+}
+
+/* RÉSULTAT */
+
+#resultat {
+    margin-top: 20px;
+    font-size: 19px;
+    line-height: 1.6;
+    font-weight: bold;
+    color: #5a321c;
+}
+
+/* FENÊTRE D'IMPORTATION */
+
+.fond-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0,0,0,0.65);
+    padding: 15px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.fond-modal.ouvert {
+    display: flex;
+}
+
+.modal {
+    width: 100%;
+    max-width: 600px;
+    background: #f3dfb9;
+    border: 2px solid #9b7046;
+    border-radius: 7px;
+    padding: 20px;
+    max-height: 95vh;
+    overflow-y: auto;
+}
+
+.modal-entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.modal-entete h2 {
+    margin: 0;
+    color: #5a321c;
+    font-size: 21px;
+}
+
+.fermer {
+    border: none;
+    background: none;
+    color: #5a321c;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.groupe-armee {
+    margin-bottom: 20px;
+}
+
+.groupe-armee h3 {
+    color: #5a321c;
+    font-size: 17px;
+    margin: 0 0 8px;
+}
+
+.modal label {
+    display: block;
+    font-weight: bold;
+    margin: 10px 0 5px;
+    font-size: 14px;
+}
+
+.modal textarea {
+    width: 100%;
+    min-height: 105px;
+    resize: vertical;
+    padding: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    border: 1px solid #b99a6c;
+    border-radius: 4px;
+    background: #fffaf0;
+    color: #3b2818;
+}
+
+.modal input[type="time"] {
+    width: 100%;
+    height: 40px;
+    padding: 5px 10px;
+    font-size: 16px;
+    border: 1px solid #b99a6c;
+    border-radius: 4px;
+    background: #fffaf0;
+    color: #3b2818;
+}
+
+.message-import {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 10px 0;
+    white-space: pre-line;
+}
+
+.boutons-modal {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.boutons-modal button {
+    flex: 1;
+}
+
+.bouton-annuler {
+    background: #a17b52;
+    border-color: #805c37;
+}
+
+.bouton-annuler:hover {
+    background: #89663f;
+}
+
+@media (max-width: 650px) {
     body {
-        font-family: Arial, sans-serif;
-        margin: 0;
-        padding: 20px;
-        background: #e8d2a8;
-        color: #3b2818;
-    }
-
-    h1 {
-        text-align: center;
-        font-size: 27px;
-        margin: 0 0 25px 0;
-        color: #5a321c;
-        font-weight: bold;
+        padding: 12px;
     }
 
     .conteneur {
-        display: flex;
-        gap: 25px;
-        max-width: 850px;
-        margin: auto;
-        align-items: flex-start;
+        gap: 12px;
     }
 
-    /* TABLEAU DES UNITÉS */
-
-    .tableau {
-        flex: 1;
-        border: 2px solid #9b7046;
-        background: #f3dfb9;
-        border-radius: 3px;
-        overflow: hidden;
+    .droite {
+        width: 180px;
     }
 
     .ligne {
-        display: grid;
-        grid-template-columns: 1fr 100px;
-        border-bottom: 1px solid #c6a77b;
-        min-height: 42px;
-        align-items: center;
-    }
-
-    .ligne:last-child {
-        border-bottom: none;
-    }
-
-    .ligne:nth-child(odd) {
-        background: #ead2a7;
-    }
-
-    .ligne:nth-child(even) {
-        background: #f4e2c1;
-    }
-
-    .nom-unite {
-        padding: 7px 10px;
-        font-size: 15px;
+        grid-template-columns: 1fr 70px;
     }
 
     .quantite {
-        width: 90px;
-        height: 32px;
-        margin: auto;
-        text-align: center;
-        font-size: 16px;
-        border: 1px solid #b99a6c;
-        border-radius: 4px;
-        background: #fffaf0;
-        color: #3b2818;
+        width: 62px;
     }
 
-    /* PARTIE DROITE */
-
-    .droite {
-        width: 245px;
-    }
-
-    .titre-section {
-        font-size: 19px;
-        font-weight: bold;
-        margin-bottom: 10px;
-        color: #5a321c;
+    .nom-unite {
+        font-size: 14px;
     }
 
     .temps {
-        display: flex;
-        justify-content: center;
-        gap: 5px;
-        margin-bottom: 20px;
-    }
-
-    .champ-temps {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .label-temps {
-        font-size: 14px;
-        font-weight: bold;
-        margin-bottom: 5px;
-        color: #5a321c;
+        gap: 2px;
     }
 
     .temps input {
-        width: 62px;
-        height: 40px;
-        text-align: center;
-        font-size: 17px;
-        border: 1px solid #b99a6c;
-        border-radius: 4px;
-        background: #fffaf0;
-        color: #3b2818;
+        width: 48px;
+    }
+
+    .label-temps {
+        font-size: 12px;
     }
 
     .separateur {
-        font-size: 20px;
-        font-weight: bold;
-        margin-top: 27px;
-        color: #5a321c;
+        font-size: 18px;
     }
 
-    .bouton {
-        width: 100%;
-        height: 45px;
-        font-size: 17px;
-        font-weight: bold;
-        cursor: pointer;
-        border: 1px solid #315d32;
-        border-radius: 4px;
-        background: #4f8a52;
-        color: white;
+    .modal {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 380px) {
+    .conteneur {
+        gap: 8px;
     }
 
-    .bouton:hover {
-        background: #417544;
+    .droite {
+        width: 155px;
     }
 
-    /* RÉSULTAT */
-
-    #resultat {
-        margin-top: 20px;
-        font-size: 19px;
-        line-height: 1.6;
-        font-weight: bold;
-        color: #5a321c;
+    .temps input {
+        width: 42px;
     }
 
-    @media (max-width: 650px) {
-
-        body {
-            padding: 12px;
-        }
-
-        .conteneur {
-            gap: 12px;
-        }
-
-        .droite {
-            width: 180px;
-        }
-
-        .ligne {
-            grid-template-columns: 1fr 70px;
-        }
-
-        .quantite {
-            width: 62px;
-        }
-
-        .nom-unite {
-            font-size: 14px;
-        }
-
-        .temps {
-            gap: 2px;
-        }
-
-        .temps input {
-            width: 48px;
-        }
-
-        .label-temps {
-            font-size: 12px;
-        }
-
-        .separateur {
-            font-size: 18px;
-        }
+    .nom-unite {
+        font-size: 12px;
+        padding: 6px;
     }
+}
 </style>
 </head>
 
@@ -209,7 +382,36 @@
 
 <div class="conteneur">
 
-    <div class="tableau" id="tableauUnites"></div>
+    <div class="tableau-zone">
+
+        <div class="entete-tableau">
+
+            <button class="bouton-import"
+                    onclick="ouvrirImport()"
+                    title="Importer deux armées"
+                    aria-label="Importer deux armées">
+
+                <!-- Icône copier-coller -->
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <rect x="8" y="8" width="13" height="13" rx="2"/>
+                    <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
+
+                </svg>
+
+            </button>
+
+        </div>
+
+        <div class="tableau" id="tableauUnites"></div>
+
+    </div>
 
     <div class="droite">
 
@@ -219,28 +421,119 @@
 
             <div class="champ-temps">
                 <div class="label-temps">Heure</div>
-                <input id="heures" type="number" min="0" step="1" value="0">
+                <input id="heures" type="number"
+                       min="0" step="1" value="0">
             </div>
 
             <span class="separateur">:</span>
 
             <div class="champ-temps">
                 <div class="label-temps">Minute</div>
-                <input id="minutes" type="number" min="0" max="59" step="1" value="0">
+                <input id="minutes" type="number"
+                       min="0" max="59" step="1" value="0">
             </div>
 
             <span class="separateur">:</span>
 
             <div class="champ-temps">
                 <div class="label-temps">Seconde</div>
-                <input id="secondes" type="number" min="0" max="59" step="1" value="0">
+                <input id="secondes" type="number"
+                       min="0" max="59" step="1" value="0">
             </div>
 
         </div>
 
-        <button class="bouton" onclick="calculer()">Calculer</button>
+        <button class="bouton" onclick="calculer()">
+            Calculer
+        </button>
 
         <div id="resultat"></div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     FENÊTRE D'IMPORTATION
+     ===================================================== -->
+
+<div class="fond-modal" id="fondModal">
+
+    <div class="modal">
+
+        <div class="modal-entete">
+
+            <h2>Importer deux armées</h2>
+
+            <button class="fermer"
+                    onclick="fermerImport()"
+                    aria-label="Fermer">
+                &times;
+            </button>
+
+        </div>
+
+
+        <!-- PREMIÈRE ATTAQUE -->
+
+        <div class="groupe-armee">
+
+            <h3>Première attaque</h3>
+
+            <label for="armee1">Armée</label>
+
+            <textarea id="armee1"
+                placeholder="Copier-coller l'armée ici..."></textarea>
+
+            <label for="heure1">Heure de découverte</label>
+
+            <input type="time"
+                   id="heure1"
+                   step="1"
+                   value="12:00:00">
+
+        </div>
+
+        <hr style="border:0;border-top:1px solid #c6a77b;">
+
+
+        <!-- DEUXIÈME ATTAQUE -->
+
+        <div class="groupe-armee">
+
+            <h3>Deuxième attaque</h3>
+
+            <label for="armee2">Armée</label>
+
+            <textarea id="armee2"
+                placeholder="Copier-coller l'armée ici..."></textarea>
+
+            <label for="heure2">Heure de découverte</label>
+
+            <input type="time"
+                   id="heure2"
+                   step="1"
+                   value="13:30:00">
+
+        </div>
+
+
+        <div id="messageImport" class="message-import"></div>
+
+        <div class="boutons-modal">
+
+            <button class="bouton bouton-annuler"
+                    onclick="fermerImport()">
+                Annuler
+            </button>
+
+            <button class="bouton"
+                    onclick="validerImport()">
+                Valider
+            </button>
+
+        </div>
 
     </div>
 
@@ -272,11 +565,6 @@ const unites = [
     ["Tank d'élite", 7020]
 ];
 
-
-/* =========================================================
-   PARAMÈTRES
-   ========================================================= */
-
 const MAX_TDP = 250;
 
 
@@ -291,16 +579,6 @@ function arrondi4(valeur) {
 
 /* =========================================================
    CRÉATION DES TEMPS TDP
-   =========================================================
-
-   Exemple :
-
-   TDP 0 = 336
-   TDP 1 = 336 × 0,95 = 319,2
-   TDP 2 = 319,2 × 0,95 = 303,24
-   TDP 3 = 303,24 × 0,95 = 288,078
-
-   Le résultat arrondi est réutilisé au niveau suivant.
    ========================================================= */
 
 const donnees = unites.map(unite => {
@@ -311,8 +589,7 @@ const donnees = unites.map(unite => {
 
     for (let tdp = 1; tdp <= MAX_TDP; tdp++) {
 
-        temps[tdp] =
-            arrondi4(temps[tdp - 1] * 0.95);
+        temps[tdp] = arrondi4(temps[tdp - 1] * 0.95);
 
         if (temps[tdp] <= 0) {
             break;
@@ -331,26 +608,18 @@ const donnees = unites.map(unite => {
    CRÉATION DU TABLEAU
    ========================================================= */
 
-const tableau =
-    document.getElementById("tableauUnites");
+const tableau = document.getElementById("tableauUnites");
 
 donnees.forEach((unite, index) => {
 
-    const ligne =
-        document.createElement("div");
-
+    const ligne = document.createElement("div");
     ligne.className = "ligne";
 
-
-    const nom =
-        document.createElement("div");
-
+    const nom = document.createElement("div");
     nom.className = "nom-unite";
     nom.textContent = unite.nom;
 
-
-    const input =
-        document.createElement("input");
+    const input = document.createElement("input");
 
     input.className = "quantite";
     input.type = "number";
@@ -359,12 +628,282 @@ donnees.forEach((unite, index) => {
     input.value = "0";
     input.id = "unite-" + index;
 
-
     ligne.appendChild(nom);
     ligne.appendChild(input);
 
     tableau.appendChild(ligne);
 });
+
+
+/* =========================================================
+   NORMALISATION DES NOMS
+   ========================================================= */
+
+function normaliserNom(nom) {
+
+    return nom
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .trim()
+        .split(/\s+/)
+        .map(mot =>
+            mot.endsWith("s") && mot.length > 2
+                ? mot.slice(0, -1)
+                : mot
+        )
+        .join(" ");
+}
+
+
+/* =========================================================
+   CORRESPONDANCE DES UNITÉS
+   ========================================================= */
+
+const indexUnites = {};
+
+donnees.forEach((unite, index) => {
+
+    indexUnites[normaliserNom(unite.nom)] = index;
+
+});
+
+
+/* =========================================================
+   ANALYSE D'UNE ARMÉE
+   ========================================================= */
+
+function analyserArmee(texte) {
+
+    const quantites = Array(unites.length).fill(0);
+
+    const inconnues = [];
+    let reconnues = 0;
+
+    const morceaux = texte
+        .replace(/\r/g, "\n")
+        .split(/[,\n;]+/);
+
+    morceaux.forEach(morceau => {
+
+        morceau = morceau.trim();
+
+        if (!morceau) return;
+
+        /*
+           Exemple :
+           282 906 Esclaves
+           24 152 Maîtres esclaves
+           1 Gardienne
+        */
+
+        const correspondance =
+            morceau.match(/^([\d\s\u00a0\u202f]+)\s+(.+)$/);
+
+        if (!correspondance) {
+            inconnues.push(morceau);
+            return;
+        }
+
+        const nombreTexte =
+            correspondance[1].replace(/\D/g, "");
+
+        const nom =
+            normaliserNom(correspondance[2]);
+
+        const quantite = Number(nombreTexte);
+
+        if (!Number.isSafeInteger(quantite)) {
+            inconnues.push(morceau);
+            return;
+        }
+
+        const index = indexUnites[nom];
+
+        if (index === undefined) {
+            inconnues.push(correspondance[2]);
+            return;
+        }
+
+        quantites[index] += quantite;
+        reconnues++;
+
+    });
+
+    return {
+        quantites,
+        inconnues,
+        reconnues
+    };
+}
+
+
+/* =========================================================
+   OUVERTURE ET FERMETURE
+   ========================================================= */
+
+function ouvrirImport() {
+
+    document.getElementById("fondModal")
+        .classList.add("ouvert");
+
+    document.getElementById("messageImport").textContent = "";
+}
+
+function fermerImport() {
+
+    document.getElementById("fondModal")
+        .classList.remove("ouvert");
+}
+
+document.getElementById("fondModal")
+    .addEventListener("click", function(e) {
+
+        if (e.target === this) {
+            fermerImport();
+        }
+
+    });
+
+document.addEventListener("keydown", function(e) {
+
+    if (e.key === "Escape") {
+        fermerImport();
+    }
+
+});
+
+
+/* =========================================================
+   CONVERSION DE L'HEURE EN SECONDES
+   ========================================================= */
+
+function convertirHeure(heure) {
+
+    const [h, m, s = 0] = heure.split(":").map(Number);
+
+    return h * 3600 + m * 60 + s;
+}
+
+
+/* =========================================================
+   VALIDATION DE L'IMPORTATION
+   ========================================================= */
+
+function validerImport() {
+
+    const texte1 = document.getElementById("armee1").value;
+    const texte2 = document.getElementById("armee2").value;
+
+    const heure1 = document.getElementById("heure1").value;
+    const heure2 = document.getElementById("heure2").value;
+
+    const message = document.getElementById("messageImport");
+
+
+    if (!texte1.trim() || !texte2.trim()) {
+
+        message.textContent =
+            "Erreur : il faut renseigner les deux armées.";
+
+        return;
+    }
+
+    if (!heure1 || !heure2) {
+
+        message.textContent =
+            "Erreur : il faut renseigner les deux heures.";
+
+        return;
+    }
+
+
+    const armee1 = analyserArmee(texte1);
+    const armee2 = analyserArmee(texte2);
+
+
+    if (armee1.reconnues === 0 || armee2.reconnues === 0) {
+
+        message.textContent =
+            "Erreur : aucune unité reconnue dans l'une des armées.\n" +
+            "Vérifie les noms et le format du copier-coller.";
+
+        return;
+    }
+
+
+    /* CALCUL DU TEMPS ÉCOULÉ */
+
+    const t1 = convertirHeure(heure1);
+    const t2 = convertirHeure(heure2);
+
+    let duree = t2 - t1;
+
+    /*
+       Si la deuxième attaque est le lendemain.
+    */
+
+    if (duree <= 0) {
+        duree += 24 * 3600;
+    }
+
+
+    /* DIFFÉRENCE ENTRE LES DEUX ARMÉES */
+
+    const differences = [];
+    let totalAjoute = 0;
+
+    donnees.forEach((unite, index) => {
+
+        const difference =
+            armee2.quantites[index] -
+            armee1.quantites[index];
+
+        const ajoute = Math.max(0, difference);
+
+        differences[index] = ajoute;
+
+        totalAjoute += ajoute;
+
+    });
+
+
+    if (totalAjoute === 0) {
+
+        message.textContent =
+            "Aucune augmentation d'unité détectée entre les deux armées.";
+
+        return;
+    }
+
+
+    /* REMPLISSAGE DU TABLEAU */
+
+    differences.forEach((quantite, index) => {
+
+        document.getElementById("unite-" + index).value =
+            quantite;
+
+    });
+
+
+    /* REMPLISSAGE DU TEMPS */
+
+    const h = Math.floor(duree / 3600);
+    const m = Math.floor((duree % 3600) / 60);
+    const s = duree % 60;
+
+    document.getElementById("heures").value = h;
+    document.getElementById("minutes").value = m;
+    document.getElementById("secondes").value = s;
+
+
+    /* FERMETURE */
+
+    fermerImport();
+
+}
 
 
 /* =========================================================
@@ -375,47 +914,22 @@ function calculerErreur(tdp, observations, duree) {
 
     let erreur = 0;
 
-
     observations.forEach(observation => {
 
-        const temps =
-            observation.unite.temps[tdp];
+        const temps = observation.unite.temps[tdp];
 
-
-        if (
-            temps === undefined ||
-            temps <= 0
-        ) {
+        if (temps === undefined || temps <= 0) {
             erreur = Infinity;
             return;
         }
 
+        const theorique = duree / temps;
 
-        /*
-           Nombre théorique d'unités pendant la durée.
-        */
+        const difference = theorique - observation.quantite;
 
-        const theorique =
-            duree / temps;
+        erreur += difference * difference;
 
-
-        /*
-           Différence entre le nombre théorique
-           et le nombre réellement observé.
-        */
-
-        const difference =
-            theorique - observation.quantite;
-
-
-        /*
-           Erreur quadratique.
-        */
-
-        erreur +=
-            difference * difference;
     });
-
 
     return erreur;
 }
@@ -428,30 +942,20 @@ function calculerErreur(tdp, observations, duree) {
 function calculer() {
 
     const heures =
-        Number(
-            document.getElementById("heures").value
-        ) || 0;
+        Number(document.getElementById("heures").value) || 0;
 
     const minutes =
-        Number(
-            document.getElementById("minutes").value
-        ) || 0;
+        Number(document.getElementById("minutes").value) || 0;
 
     const secondes =
-        Number(
-            document.getElementById("secondes").value
-        ) || 0;
-
+        Number(document.getElementById("secondes").value) || 0;
 
     const duree =
         heures * 3600 +
         minutes * 60 +
         secondes;
 
-
-    const resultat =
-        document.getElementById("resultat");
-
+    const resultat = document.getElementById("resultat");
 
     if (duree <= 0) {
         resultat.innerHTML = "";
@@ -459,22 +963,14 @@ function calculer() {
     }
 
 
-    /* =====================================================
-       RÉCUPÉRATION DES OBSERVATIONS
-       ===================================================== */
+    /* RÉCUPÉRATION DES OBSERVATIONS */
 
     const observations = [];
-
 
     donnees.forEach((unite, index) => {
 
         const quantite =
-            Number(
-                document.getElementById(
-                    "unite-" + index
-                ).value
-            ) || 0;
-
+            Number(document.getElementById("unite-" + index).value) || 0;
 
         if (quantite > 0) {
 
@@ -484,6 +980,7 @@ function calculer() {
             });
 
         }
+
     });
 
 
@@ -493,33 +990,19 @@ function calculer() {
     }
 
 
-    /* =====================================================
-       1. TEST DE TOUS LES TDP ENTIERS
-       ===================================================== */
+    /* TEST DE TOUS LES TDP ENTIERS */
 
     let meilleurTdp = 0;
     let meilleureErreur = Infinity;
 
-
     const erreurs = [];
 
-
-    for (
-        let tdp = 0;
-        tdp <= MAX_TDP;
-        tdp++
-    ) {
+    for (let tdp = 0; tdp <= MAX_TDP; tdp++) {
 
         const erreur =
-            calculerErreur(
-                tdp,
-                observations,
-                duree
-            );
-
+            calculerErreur(tdp, observations, duree);
 
         erreurs[tdp] = erreur;
-
 
         if (erreur < meilleureErreur) {
 
@@ -527,66 +1010,33 @@ function calculer() {
             meilleurTdp = tdp;
 
         }
+
     }
 
 
-    /* =====================================================
-       2. RECHERCHE DES TDP COMPATIBLES
-       =====================================================
-
-       Une quantité entière Q correspond à une valeur
-       théorique proche de Q.
-
-       On accepte une différence maximale de 0,5 unité.
-
-       Exemple :
-
-       quantité observée = 100
-
-       théorique = 99,6  → compatible
-       théorique = 100,3 → compatible
-       théorique = 101,2 → incompatible
-       ===================================================== */
+    /* RECHERCHE DES TDP COMPATIBLES */
 
     const tdpCompatibles = [];
 
-
-    for (
-        let tdp = 0;
-        tdp <= MAX_TDP;
-        tdp++
-    ) {
+    for (let tdp = 0; tdp <= MAX_TDP; tdp++) {
 
         let compatible = true;
 
-
         observations.forEach(observation => {
 
-            const temps =
-                observation.unite.temps[tdp];
+            const temps = observation.unite.temps[tdp];
 
-
-            if (
-                temps === undefined ||
-                temps <= 0
-            ) {
+            if (temps === undefined || temps <= 0) {
 
                 compatible = false;
                 return;
 
             }
 
-
-            const theorique =
-                duree / temps;
-
+            const theorique = duree / temps;
 
             const difference =
-                Math.abs(
-                    theorique -
-                    observation.quantite
-                );
-
+                Math.abs(theorique - observation.quantite);
 
             if (difference > 0.5) {
                 compatible = false;
@@ -594,153 +1044,84 @@ function calculer() {
 
         });
 
-
         if (compatible) {
             tdpCompatibles.push(tdp);
         }
+
     }
 
 
-    /* =====================================================
-       3. ENCADREMENT
-       ===================================================== */
+    /* ENCADREMENT */
 
     let borneBasse;
     let borneHaute;
 
-
     if (tdpCompatibles.length > 0) {
 
-        /*
-           Il existe des TDP qui correspondent
-           simultanément à toutes les observations.
-        */
-
-        borneBasse =
-            Math.min(...tdpCompatibles);
-
-        borneHaute =
-            Math.max(...tdpCompatibles);
+        borneBasse = Math.min(...tdpCompatibles);
+        borneHaute = Math.max(...tdpCompatibles);
 
     } else {
-
-        /*
-           Si aucune valeur ne correspond exactement
-           à toutes les quantités, on prend les TDP
-           les plus proches du meilleur résultat.
-        */
 
         borneBasse = meilleurTdp;
         borneHaute = meilleurTdp;
 
-
-        /*
-           Recherche du meilleur TDP juste en dessous.
-        */
-
         let erreurAvant = Infinity;
         let tdpAvant = null;
 
+        for (let tdp = 0; tdp < meilleurTdp; tdp++) {
 
-        for (
-            let tdp = 0;
-            tdp < meilleurTdp;
-            tdp++
-        ) {
-
-            if (
-                erreurs[tdp] < erreurAvant
-            ) {
+            if (erreurs[tdp] < erreurAvant) {
 
                 erreurAvant = erreurs[tdp];
                 tdpAvant = tdp;
 
             }
+
         }
-
-
-        /*
-           Recherche du meilleur TDP juste au-dessus.
-        */
 
         let erreurApres = Infinity;
         let tdpApres = null;
 
+        for (let tdp = meilleurTdp + 1; tdp <= MAX_TDP; tdp++) {
 
-        for (
-            let tdp = meilleurTdp + 1;
-            tdp <= MAX_TDP;
-            tdp++
-        ) {
-
-            if (
-                erreurs[tdp] < erreurApres
-            ) {
+            if (erreurs[tdp] < erreurApres) {
 
                 erreurApres = erreurs[tdp];
                 tdpApres = tdp;
 
             }
-        }
-
-
-        /*
-           On n'élargit l'encadrement que si le voisin
-           est réellement proche du meilleur résultat.
-        */
-
-        const seuil =
-            meilleureErreur * 2 + 0.25;
-
-
-        if (
-            tdpAvant !== null &&
-            erreurAvant <= seuil
-        ) {
-
-            borneBasse =
-                Math.min(
-                    borneBasse,
-                    tdpAvant
-                );
 
         }
 
+        const seuil = meilleureErreur * 2 + 0.25;
 
-        if (
-            tdpApres !== null &&
-            erreurApres <= seuil
-        ) {
+        if (tdpAvant !== null && erreurAvant <= seuil) {
 
-            borneHaute =
-                Math.max(
-                    borneHaute,
-                    tdpApres
-                );
+            borneBasse = Math.min(borneBasse, tdpAvant);
 
         }
+
+        if (tdpApres !== null && erreurApres <= seuil) {
+
+            borneHaute = Math.max(borneHaute, tdpApres);
+
+        }
+
     }
 
 
-    /* =====================================================
-       4. VALEUR PROBABLE
-       ===================================================== */
+    /* VALEUR PROBABLE */
 
-    const valeurProbable =
-        meilleurTdp;
+    const valeurProbable = meilleurTdp;
 
 
-    /* =====================================================
-       5. AFFICHAGE
-       ===================================================== */
+    /* AFFICHAGE */
 
-    if (
-        borneBasse === borneHaute
-    ) {
+    if (borneBasse === borneHaute) {
 
         resultat.innerHTML =
-            "TDP : " +
-            valeurProbable;
+            "TDP : " + valeurProbable;
 
     } else {
 
@@ -754,6 +1135,7 @@ function calculer() {
             valeurProbable;
 
     }
+
 }
 
 </script>
