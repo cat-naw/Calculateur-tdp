@@ -7,9 +7,7 @@
 <title>Calculateur de TDP</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     font-family: Arial, sans-serif;
@@ -40,13 +38,14 @@ h2 {
     margin: auto;
 }
 
-.tableau-zone {
-    min-width: 0;
+.tableau-zone, .droite {
     background: #f3dfb9;
     border: 1px solid #9b7046;
     border-radius: 8px;
     padding: 15px;
 }
+
+.tableau-zone { min-width: 0; }
 
 .tableau-conteneur {
     width: 100%;
@@ -91,16 +90,7 @@ input {
     text-align: center;
 }
 
-.droite {
-    background: #f3dfb9;
-    border: 1px solid #9b7046;
-    border-radius: 8px;
-    padding: 15px;
-}
-
-.groupe {
-    margin-bottom: 18px;
-}
+.groupe { margin-bottom: 18px; }
 
 .groupe label {
     display: block;
@@ -130,9 +120,7 @@ button {
     font-weight: bold;
 }
 
-button:hover {
-    background: #6e4527;
-}
+button:hover { background: #6e4527; }
 
 .bouton-principal {
     width: 100%;
@@ -173,9 +161,7 @@ button:hover {
     font-size: 14px;
 }
 
-.ecart-ligne:last-child {
-    border-bottom: none;
-}
+.ecart-ligne:last-child { border-bottom: none; }
 
 .zone-import {
     max-width: 1500px;
@@ -183,9 +169,7 @@ button:hover {
     text-align: center;
 }
 
-.zone-import button {
-    margin: 4px;
-}
+.zone-import button { margin: 4px; }
 
 .fond-modal {
     display: none;
@@ -209,9 +193,7 @@ button:hover {
     padding: 20px;
 }
 
-.modal h2 {
-    margin-bottom: 15px;
-}
+.modal h2 { margin-bottom: 15px; }
 
 .groupe-armee {
     background: #ead4ac;
@@ -229,18 +211,14 @@ button:hover {
     gap: 10px;
 }
 
-.entete-armee strong {
-    font-size: 16px;
-}
+.entete-armee strong { font-size: 16px; }
 
 .bouton-supprimer {
     background: #a33b2c;
     padding: 5px 9px;
 }
 
-.champ-import {
-    margin-bottom: 10px;
-}
+.champ-import { margin-bottom: 10px; }
 
 .champ-import label {
     display: block;
@@ -258,10 +236,6 @@ button:hover {
     border-radius: 4px;
     padding: 8px;
     font-family: Arial, sans-serif;
-}
-
-.champ-import input {
-    width: 100%;
 }
 
 .champs-date {
@@ -291,13 +265,7 @@ button:hover {
 }
 
 @media (min-width: 1100px) {
-    .zone-principale {
-        grid-template-columns: minmax(0, 1fr) 280px;
-    }
-
-    .tableau-conteneur {
-        overflow-x: visible;
-    }
+    .tableau-conteneur { overflow-x: visible; }
 
     th, td {
         padding: 7px 6px;
@@ -306,31 +274,20 @@ button:hover {
 }
 
 @media (max-width: 850px) {
-    body {
-        padding: 10px;
-    }
+    body { padding: 10px; }
 
     .zone-principale {
         grid-template-columns: 1fr;
     }
 
-    .droite {
-        width: 100%;
-    }
+    .droite { width: 100%; }
 
-    .tableau-conteneur {
-        overflow-x: auto;
-    }
+    .tableau-conteneur { overflow-x: auto; }
 }
 
 @media (max-width: 500px) {
-    .champs-date {
-        grid-template-columns: 1fr;
-    }
-
-    .modal {
-        padding: 12px;
-    }
+    .champs-date { grid-template-columns: 1fr; }
+    .modal { padding: 12px; }
 }
 </style>
 </head>
@@ -346,12 +303,7 @@ button:hover {
 
         <div class="tableau-conteneur">
             <table id="tableau">
-                <thead id="enteteTableau">
-                    <tr>
-                        <th>Unité</th>
-                        <th>Quantité</th>
-                    </tr>
-                </thead>
+                <thead id="enteteTableau"></thead>
                 <tbody id="tableauUnites"></tbody>
             </table>
         </div>
@@ -363,7 +315,6 @@ button:hover {
     </div>
 
     <div class="droite">
-
         <h2>Calcul du TDP</h2>
 
         <div class="groupe">
@@ -384,7 +335,6 @@ button:hover {
             <div class="resultat-titre">Résultat</div>
             En attente du calcul.
         </div>
-
     </div>
 
 </div>
@@ -444,6 +394,8 @@ function arrondi4(x) {
     return Math.round((x + Number.EPSILON) * 10000) / 10000;
 }
 
+/* TABLEAU */
+
 function construireTableau() {
     const tbody = document.getElementById("tableauUnites");
     tbody.innerHTML = "";
@@ -458,7 +410,11 @@ function construireTableau() {
         if (attaques.length >= 2) {
             obtenirPaires().forEach(paire => {
                 const td = document.createElement("td");
-                const difference = calculerDifference(paire.i, paire.j, index);
+                const difference = calculerDifference(
+                    paire.i,
+                    paire.j,
+                    index
+                );
 
                 td.textContent = difference === null ? "—" : difference;
                 tr.appendChild(td);
@@ -498,7 +454,8 @@ function construireEntete() {
     if (attaques.length >= 2) {
         obtenirPaires().forEach(paire => {
             const th = document.createElement("th");
-            th.textContent = "Différence " + (paire.i + 1) + "-" + (paire.j + 1);
+            th.textContent =
+                "Différence " + (paire.i + 1) + "-" + (paire.j + 1);
             tr.appendChild(th);
         });
     } else {
@@ -526,7 +483,9 @@ function obtenirArmeeDepartCorrigee(i, j) {
     const armee = [...attaques[i].quantites];
 
     for (let k = i; k < j; k++) {
-        appliquerPertes(armee, attaques[k].pertes);
+        if (!appliquerPertes(armee, attaques[k].pertes)) {
+            return null;
+        }
     }
 
     return armee;
@@ -549,7 +508,8 @@ function calculerDifference(i, j, indexUnite) {
 
     if (!armeeCorrigee) return null;
 
-    return attaques[j].quantites[indexUnite] - armeeCorrigee[indexUnite];
+    return attaques[j].quantites[indexUnite] -
+        armeeCorrigee[indexUnite];
 }
 
 function afficherEcartsTemps() {
@@ -566,15 +526,21 @@ function afficherEcartsTemps() {
     zone.style.display = "block";
 
     obtenirPaires().forEach(paire => {
-        const difference = attaques[paire.j].instant - attaques[paire.i].instant;
+        const difference =
+            attaques[paire.j].instant - attaques[paire.i].instant;
 
         const ligne = document.createElement("div");
         ligne.className = "ecart-ligne";
 
-        ligne.innerHTML =
-            "<strong>Écart de temps " +
-            (paire.i + 1) + "-" + (paire.j + 1) +
-            " :</strong> " + formaterTemps(difference);
+        const titre = document.createElement("strong");
+        titre.textContent =
+            "Écart de temps " +
+            (paire.i + 1) + "-" + (paire.j + 1) + " : ";
+
+        ligne.appendChild(titre);
+        ligne.appendChild(
+            document.createTextNode(formaterTemps(difference))
+        );
 
         liste.appendChild(ligne);
     });
@@ -589,6 +555,8 @@ function formaterTemps(totalSecondes) {
            String(m).padStart(2, "0") + ":" +
            String(s).padStart(2, "0");
 }
+
+/* IMPORT DES ARMÉES */
 
 function normaliserNom(nom) {
     return nom
@@ -667,9 +635,20 @@ function parserArmee(texte) {
     return quantites;
 }
 
+/* GESTION DU FORMULAIRE D'IMPORT */
+
 function ouvrirImport() {
     nombreAttaquesModal = Math.max(2, attaques.length);
-    afficherFormulaireAttaques();
+
+    const donnees = attaques.map(a => ({
+        armee: a.texteOriginal || "",
+        date: a.dateOriginale || "",
+        heure: a.heureOriginale || "",
+        pertes: String(a.pertes)
+    }));
+
+    afficherFormulaireAttaques(donnees);
+
     document.getElementById("erreurImport").textContent = "";
     document.getElementById("fondModal").style.display = "flex";
 }
@@ -679,34 +658,58 @@ function fermerImport() {
 }
 
 function ajouterAttaque() {
+    const donnees = recupererDonneesFormulaire();
+
     nombreAttaquesModal++;
-    afficherFormulaireAttaques();
+    afficherFormulaireAttaques(donnees);
 }
+
+function recupererDonneesFormulaire() {
+    const donnees = [];
+
+    for (let i = 0; i < nombreAttaquesModal; i++) {
+        donnees.push({
+            armee: document.getElementById("armee_" + i)?.value ?? "",
+            date: document.getElementById("date_" + i)?.value ?? "",
+            heure: document.getElementById("heure_" + i)?.value ?? "",
+            pertes: document.getElementById("pertes_" + i)?.value ?? "0"
+        });
+    }
+
+    return donnees;
+}
+
+/* CORRECTION DE LA SUPPRESSION */
 
 function supprimerAttaque(index) {
     if (nombreAttaquesModal <= 2) return;
 
+    const donnees = recupererDonneesFormulaire();
+
+    donnees.splice(index, 1);
     nombreAttaquesModal--;
-    afficherFormulaireAttaques();
+
+    afficherFormulaireAttaques(donnees);
 }
 
-function afficherFormulaireAttaques() {
+function afficherFormulaireAttaques(donneesPrecedentes = []) {
     const conteneur = document.getElementById("listeAttaques");
+
     const anciennesDonnees = [];
 
     for (let i = 0; i < nombreAttaquesModal; i++) {
-        const armee = document.getElementById("armee_" + i)?.value ?? "";
-        const date = document.getElementById("date_" + i)?.value ?? "";
-        const heure = document.getElementById("heure_" + i)?.value ?? "";
-        const pertes = document.getElementById("pertes_" + i)?.value ?? "";
-
-        anciennesDonnees.push({armee, date, heure, pertes});
+        anciennesDonnees.push(donneesPrecedentes[i] || {
+            armee: "",
+            date: "",
+            heure: "",
+            pertes: "0"
+        });
     }
 
     conteneur.innerHTML = "";
 
     for (let i = 0; i < nombreAttaquesModal; i++) {
-        const donnees = anciennesDonnees[i] || {};
+        const donnees = anciennesDonnees[i];
 
         const bloc = document.createElement("div");
         bloc.className = "groupe-armee";
@@ -729,30 +732,33 @@ function afficherFormulaireAttaques() {
 
         bloc.appendChild(entete);
 
-        bloc.innerHTML += `
+        const contenu = document.createElement("div");
+
+        contenu.innerHTML = `
             <div class="champ-import">
                 <label for="armee_${i}">Armée</label>
-                <textarea id="armee_${i}" placeholder="Esclave : 100&#10;Maître esclave : 50">${echapperHTML(donnees.armee || "")}</textarea>
+                <textarea id="armee_${i}" placeholder="Esclave : 100&#10;Maître esclave : 50">${echapperHTML(donnees.armee)}</textarea>
             </div>
 
             <div class="champs-date">
                 <div class="champ-import">
                     <label for="date_${i}">Date de la sonde</label>
-                    <input type="date" id="date_${i}" value="${echapperHTML(donnees.date || "")}">
+                    <input type="date" id="date_${i}" value="${echapperHTML(donnees.date)}">
                 </div>
 
                 <div class="champ-import">
                     <label for="heure_${i}">Heure de la sonde</label>
-                    <input type="time" id="heure_${i}" step="1" value="${echapperHTML(donnees.heure || "")}">
+                    <input type="time" id="heure_${i}" step="1" value="${echapperHTML(donnees.heure)}">
                 </div>
             </div>
 
             <div class="champ-import">
                 <label for="pertes_${i}">Nombre d'unités tuées</label>
-                <input type="number" id="pertes_${i}" min="0" step="1" value="${echapperHTML(donnees.pertes || "0")}">
+                <input type="number" id="pertes_${i}" min="0" step="1" value="${echapperHTML(donnees.pertes)}">
             </div>
         `;
 
+        bloc.appendChild(contenu);
         conteneur.appendChild(bloc);
     }
 }
@@ -764,6 +770,8 @@ function echapperHTML(texte) {
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;");
 }
+
+/* VALIDATION DES ATTAQUES */
 
 function validerImport() {
     try {
@@ -796,7 +804,9 @@ function validerImport() {
                 throw new Error("Les pertes de l'attaque " + (i + 1) + " dépassent le nombre total d'unités de son armée.");
             }
 
-            const instant = Math.floor(new Date(date + "T" + heure).getTime() / 1000);
+            const instant = Math.floor(
+                new Date(date + "T" + heure).getTime() / 1000
+            );
 
             if (!Number.isFinite(instant)) {
                 throw new Error("Date ou heure invalide pour l'attaque " + (i + 1) + ".");
@@ -805,7 +815,10 @@ function validerImport() {
             nouvellesAttaques.push({
                 quantites,
                 pertes,
-                instant
+                instant,
+                texteOriginal: texteArmee,
+                dateOriginale: date,
+                heureOriginale: heure
             });
         }
 
@@ -827,6 +840,8 @@ function validerImport() {
         document.getElementById("erreurImport").textContent = erreur.message;
     }
 }
+
+/* CALCUL DU TDP */
 
 function moduloPositif(valeur, diviseur) {
     return ((valeur % diviseur) + diviseur) % diviseur;
@@ -941,9 +956,7 @@ function analyserTDP(listeAttaques) {
 
             if (invalide) break;
 
-            if (observations.every(x => x === 0)) {
-                continue;
-            }
+            if (observations.every(x => x === 0)) continue;
 
             if (observations.some(x => x < 0)) {
                 invalide = true;
@@ -957,13 +970,11 @@ function analyserTDP(listeAttaques) {
                 tdp
             );
 
-            const erreur = evaluerPhase(
+            erreurTotale += evaluerPhase(
                 tempsProduction,
                 instants,
                 observations
             );
-
-            erreurTotale += erreur;
         }
 
         if (!invalide && nombreUnitesActives > 0) {
@@ -989,9 +1000,7 @@ function analyserTDP(listeAttaques) {
     const compatibles = [];
 
     erreurs.forEach((erreur, tdp) => {
-        if (erreur <= 1e-8) {
-            compatibles.push(tdp);
-        }
+        if (erreur <= 1e-8) compatibles.push(tdp);
     });
 
     return {
@@ -1092,15 +1101,13 @@ function afficherResultat(resultat) {
     if (resultat.compatibles.length > 0) {
         contenu +=
             "<strong>TDP compatible :</strong> " +
-            resultat.compatibles.join(", ") +
-            "<br>";
+            resultat.compatibles.join(", ") + "<br>";
     } else {
         contenu += "Aucun TDP parfaitement compatible.<br>";
     }
 
     contenu +=
-        "<strong>Valeur probable :</strong> " +
-        resultat.tdp;
+        "<strong>Valeur probable :</strong> " + resultat.tdp;
 
     zone.innerHTML = contenu;
 }
